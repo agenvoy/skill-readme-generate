@@ -1,11 +1,12 @@
 # Changelog
 
-完整規範以 `SKILL.md` 與 `scripts/` 為準（＝最新規範）；本檔只用於快速定位專案既有 `README.md`、`doc/README.zh.md`、`doc/doc*.md`、`doc/architecture*.md` 與最新規範的差異，命中即直接修改專案。
+完整規範以 `SKILL.md`、`scripts/` 與 `references/` 為準（＝最新規範）；本檔只用於快速定位專案既有 `README.md`、`doc/README.zh.md`、`doc/doc*.md`、`doc/architecture*.md` 與最新規範的差異，命中即直接修改專案。
 
-最新改動：2026-10-06
+最新改動：2026-11-30
 
 ## 破壞性變更
 
+- 專案根 `.gitattributes` 缺 `doc/** linguist-documentation` → 追加該行（檔案不存在就建立）
 - Coverage 徽章移除：刪除徽章列中 `alt="Coverage"`（`app.codecov.io`／`img.shields.io/codecov`）那一行
 - 輸出檔開頭新增最後更新日期：`README.md`／`doc/README.zh.md` 第一行加 `Last updated: {updated}`／`最後更新：{updated}`；`doc/doc*.md`、`doc/architecture*.md` 於 `# 標題` 下一行加同格式日期
 - 順序 3 簡短描述不再自行生成：專案 `.doc/seo-optimize/config.json`（或 `wiki-worker/.doc/seo-optimize/config.json`）有 `one_liner` → README.md／中文 README 的順序 3 blockquote 改為逐字 `one_liner.en`／`one_liner.zh`；無則依順序 3 狀態表處理

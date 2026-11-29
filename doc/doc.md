@@ -1,5 +1,7 @@
 # readme-generate - Documentation
 
+Last updated: 2026-11-30
+
 > Back to [README](../README.md)
 
 ## Prerequisites
@@ -7,6 +9,7 @@
 - Python 3.10 or higher (the scripts use `dict | None` union syntax)
 - An agent harness that loads `SKILL.md` skills and can run shell commands
 - Git (used to read `git remote` and the first commit year)
+- (Optional) An authenticated `gh` CLI, used by Step 12 `/seo-optimize` to compare the GitHub repo description and topics
 
 ## Installation
 
@@ -26,10 +29,12 @@ Place the following files under `<skills-dir>/readme-generate/`:
 ```
 readme-generate/
 ├── SKILL.md                  # Skill definition and protocol
+├── CHANGELOG.md              # Breaking-change list for migrating existing artifacts
 ├── LICENSE
-└── scripts/
-    ├── analyze_project.py    # Source analysis script
-    ├── setup_config.py       # Author config script
+├── scripts/
+│   ├── analyze_project.py    # Source analysis script
+│   └── setup_config.py       # Author config script
+└── references/
     ├── examples/             # README / doc generation blueprints
     └── licenses/             # Open-source license templates
 ```
@@ -96,8 +101,11 @@ Runs in the harness's current working directory:
 
 1. Load or create the author config
 2. Run `analyze_project.py` on the project
-3. Extract 3–5 features and generate the six bilingual docs
-4. Generate an MIT LICENSE if none exists
+3. Read the breaking changes in `CHANGELOG.md`, check each against existing artifacts, and patch every hit in place
+4. Extract 3–5 features and generate the six bilingual docs (each starts with a last-updated date, kept unchanged when the content is unchanged)
+5. Generate an MIT LICENSE if none exists
+6. Append `doc/** linguist-documentation` to the project-root `.gitattributes` when missing
+7. Run `/seo-optimize` to compare the README one-liner with the GitHub repo description, topics, and homepage
 
 ### Choose a License
 
@@ -170,6 +178,7 @@ Outputs JSON with language, name, version, file list, exported types, functions,
 | `doc/architecture.md` | English detailed architecture diagrams |
 | `doc/architecture.zh.md` | Traditional Chinese detailed architecture diagrams |
 | `LICENSE` | Generated for the given type; defaults to MIT when unspecified and absent |
+| `.gitattributes` | Appends `doc/** linguist-documentation` when missing, keeping doc/ out of GitHub language stats |
 
 ### setup_config.py Subcommands
 
@@ -195,3 +204,16 @@ Language detection first matches indicator files (`go.mod`, `pyproject.toml`, `p
 2. `github_owner` from `~/.skill-readme-generate.json`
 3. Local `git remote get-url origin`
 4. Current folder name (lowest)
+
+### One-Liner Source
+
+| State | Source |
+|-------|--------|
+| `~/.claude/skills/seo-optimize/.doc/{domain}/config.json` has `one_liner` | Use `one_liner.en` / `one_liner.zh` verbatim |
+| No `one_liner` | Generate with the fixed format `A [tech] [what it is] with [feature 1], [feature 2], and [feature 3]`; Step 12 `/seo-optimize` designs and replaces it |
+
+When `/seo-optimize` is absent from `<skills-dir>/seo-optimize/`, the skill runs `git clone --depth 1 https://github.com/agenvoy/skill-seo-optimize`; if the clone fails, the repo description and topics check is skipped.
+
+### CHANGELOG.md
+
+Records only breaking changes (one per line, newest first, stating "what to find in existing artifacts → what to change it to") with no version numbers; additions and fixes are not recorded because regeneration picks them up automatically. Update the "latest change" date whenever `SKILL.md` or `scripts/` changes.

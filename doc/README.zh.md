@@ -1,3 +1,5 @@
+最後更新：2026-11-30
+
 > [!NOTE]
 > 此 README 由 [SKILL](https://github.com/agenvoy/skill-readme-generate) 生成，英文版請參閱 [這裡](../README.md)。<br>
 > 此 skill 的實作內容全由 agent 生成，開發者僅針對 input / output 進行調整。
@@ -14,7 +16,7 @@
 
 ***
 
-> Agent Skill，具備六檔雙語文件、原始碼分析與內建授權範本
+> Python Agent Skill README 產生器，具備六檔雙語文件、CHANGELOG 驅動遷移與 SEO 同步定位句
 
 ## 目錄
 
@@ -28,8 +30,8 @@
 
 - **六檔雙語輸出** — 單次執行產出 README、doc、architecture 各英中兩版，中文優先撰寫再翻譯以確保術語一致。
 - **原始碼驅動分析** — `analyze_project.py` 對 Python（AST）/ Go / JS / TS 解析匯出型別、函式簽章與相依，PHP 與 Swift 僅做檔案層級偵測。
-- **不綁定 Harness** — 腳本路徑依 skill 實際載入位置解析、不指名任何工具，任何能讀取 `SKILL.md` 的 agent harness 皆可執行。
-- **持久化作者設定** — `setup_config.py` 於 `~/.skill-readme-generate.json` 維護作者 / Email / GitHub，首次建立後跨專案重複使用。
+- **CHANGELOG 驅動遷移** — 每次執行都以 skill 的「破壞性變更」清單逐項比對既有產物並直接修正，落後多版的專案一次就能追上最新規範。
+- **一句定位三處共用** — 簡短描述交由 `/seo-optimize` 設計，README、GitHub repo description 與 topics 共用同一份，避免各自漂移。
 - **七種內建授權範本** — MIT、Apache-2.0、GPL-3.0、BSD-3-Clause、ISC、Unlicense、Proprietary 全內建，未指定且無 LICENSE 時預設 MIT。
 
 ## 架構
@@ -41,9 +43,11 @@ graph TB
     User[使用者] -->|/readme-generate| SKILL[SKILL.md<br/>流程協調]
     SKILL --> Config[setup_config.py<br/>作者設定]
     SKILL --> Analyze[analyze_project.py<br/>原始碼分析]
+    SKILL --> Changelog[CHANGELOG.md<br/>破壞性變更比對]
     Config --> JSON[~/.skill-readme-generate.json]
     Analyze --> Output[六檔雙語文件<br/>+ LICENSE]
-    SKILL --> Output
+    Changelog --> Output
+    Output --> SEO["/seo-optimize<br/>repo description / topics"]
 ```
 
 ## 授權

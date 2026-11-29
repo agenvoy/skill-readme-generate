@@ -180,7 +180,7 @@ python3 {skill_dir}/scripts/setup_config.py
 8.  生成 architecture  →  先建立 doc/architecture.zh.md，再翻譯為 doc/architecture.md
 9.  授權      →  若指定 LICENSE_TYPE → 使用指定類型；若無 LICENSE 檔案且未指定 → 預設生成 MIT LICENSE
 10. 驗證      →  依「驗證檢查清單」逐項確認
-11. 儲存      →  README.md 寫入專案根目錄；其餘檔案寫入 doc/ 子目錄（自動建立）
+11. 儲存      →  README.md 寫入專案根目錄；其餘檔案寫入 doc/ 子目錄（自動建立）；專案根 `.gitattributes` 沒有 `doc/** linguist-documentation` 時追加該行（檔案不存在就建立）——否則 doc/ 的內容會計入 GitHub 語言統計
 12. SEO       →  以專案根執行 `/seo-optimize`：GitHub repo description／topics／homepage（R9），有 `wiki-worker/` 一併檢查（見順序 3「搭配 `/seo-optimize`」）
 ```
 
@@ -350,7 +350,7 @@ sed -n 's/^module //p' go.mod
 
 | 狀態 | 動作 |
 |---|---|
-| `<project_root>/.doc/seo-optimize/config.json` 或 `<project_root>/wiki-worker/.doc/seo-optimize/config.json` 有 `one_liner` | `one_liner.en`／`one_liner.zh` 逐字作為 EN／ZH 簡短描述 |
+| `~/.claude/skills/seo-optimize/.doc/{網域}/config.json` 有 `one_liner`（`{網域}` 依 seo-optimize `scripts/output_format.md`「落檔規則」解析，通常取 GitHub repo `homepageUrl`） | `one_liner.en`／`one_liner.zh` 逐字作為 EN／ZH 簡短描述 |
 | 無 `one_liner` | 先依下方固定格式生成；工作流程 Step 12 的 `/seo-optimize` 會依 R9 設計 `one_liner` 並替換這一行 |
 
 ### 搭配 `/seo-optimize`（工作流程 Step 12，每次執行）
@@ -365,13 +365,13 @@ README 寫完後，**不論 config 有無 `one_liner`**，都以專案根執行 
 | `/seo-optimize` 狀態 | 動作 |
 |---|---|
 | `{skill_dir}/../seo-optimize/SKILL.md` 存在 | 直接執行 |
-| 不存在 | 以 `AskUserQuestion` 詢問是否從 `https://github.com/agenvoy/skill-seo-optimize` 下載；同意 → `git clone --depth 1 https://github.com/agenvoy/skill-seo-optimize {skill_dir}/../seo-optimize` 後執行；否決 → 略過，並在回應註明 repo description／topics 未檢查 |
+| 不存在 | 直接 `git clone --depth 1 https://github.com/agenvoy/skill-seo-optimize {skill_dir}/../seo-optimize` 後執行；clone 失敗 → 略過，並在回應註明 repo description／topics 未檢查 |
 
 **為何每次都跑：** 只在缺 `one_liner` 時才呼叫，config 已有定位句的專案就永遠不會檢查 repo description／topics，README 與 GitHub repo 頁會各自漂移（go-rest-client 2026-10-06）。
 
 **為何：** 簡短描述同時是 GitHub repo 頁、套件登錄頁與 AI 摘要最常取用的一句話；各自撰寫會產生三種定位，搜尋面互相稀釋。
 
-固定格式（`/seo-optimize` 設計 `one_liner` 時也遵守；使用者否決下載時，依專案原始碼內容重新分析並以此格式生成）：
+固定格式（`/seo-optimize` 設計 `one_liner` 時也遵守；clone 失敗時，依專案原始碼內容重新分析並以此格式生成）：
 
 格式（英文）：
 ```
@@ -1080,7 +1080,7 @@ stateDiagram-v2
 
 ### LICENSE 範本
 
-**開源授權的原文存放於 `scripts/licenses/`，來源為 [github/choosealicense.com](https://github.com/github/choosealicense.com) 的標準範本（SPDX 對應）。生成時讀取對應檔案並替換下列 placeholder 即可：**
+**開源授權的原文存放於 `references/licenses/`，來源為 [github/choosealicense.com](https://github.com/github/choosealicense.com) 的標準範本（SPDX 對應）。生成時讀取對應檔案並替換下列 placeholder 即可：**
 
 | Placeholder | 替換來源 |
 |-------------|----------|
@@ -1092,12 +1092,12 @@ stateDiagram-v2
 
 | LICENSE_TYPE | 檔案路徑 | 含 placeholder |
 |--------------|----------|----------------|
-| MIT | `scripts/licenses/mit.txt` | `{year}`、`{author_name}` |
-| Apache-2.0 | `scripts/licenses/apache-2.0.txt` | `{year}`、`{author_name}`（於 APPENDIX） |
-| GPL-3.0 | `scripts/licenses/gpl-3.0.txt` | 無（固定條款） |
-| BSD-3-Clause | `scripts/licenses/bsd-3-clause.txt` | `{year}`、`{author_name}` |
-| ISC | `scripts/licenses/isc.txt` | `{year}`、`{author_name}` |
-| Unlicense | `scripts/licenses/unlicense.txt` | 無 |
+| MIT | `references/licenses/mit.txt` | `{year}`、`{author_name}` |
+| Apache-2.0 | `references/licenses/apache-2.0.txt` | `{year}`、`{author_name}`（於 APPENDIX） |
+| GPL-3.0 | `references/licenses/gpl-3.0.txt` | 無（固定條款） |
+| BSD-3-Clause | `references/licenses/bsd-3-clause.txt` | `{year}`、`{author_name}` |
+| ISC | `references/licenses/isc.txt` | `{year}`、`{author_name}` |
+| Unlicense | `references/licenses/unlicense.txt` | 無 |
 | Proprietary | 內嵌於本檔（見下方） | `{year}`、`{author_name}`、`{author_email}` |
 
 **執行方式：**
@@ -1105,7 +1105,7 @@ stateDiagram-v2
 ```bash
 sed -e "s/{year}/$YEAR/g" \
     -e "s/{author_name}/$AUTHOR/g" \
-    scripts/licenses/mit.txt > LICENSE
+    references/licenses/mit.txt > LICENSE
 ```
 
 或讀檔後於記憶體替換再寫入。
@@ -1177,6 +1177,7 @@ For licensing inquiries, contact: {author_email}
 - [ ] 所有 `{owner}`、`{repo}`、`{package}`、`{year}` 佔位符已替換
 - [ ] README 與 doc 的安裝指令一致
 - [ ] LICENSE 檔案存在且內容正確
+- [ ] 專案根 `.gitattributes` 含 `doc/** linguist-documentation`
 - [ ] [如果指定 REPO_PATH] 所有 URL 使用覆蓋的 owner/repo
 - [ ] 既有產物已依 `CHANGELOG.md`「破壞性變更」逐項比對，命中項已修改並列於回應
 
@@ -1184,13 +1185,13 @@ For licensing inquiries, contact: {author_email}
 
 ## 範例輸出結構
 
-完整的 README 與 doc.md 輸出範例已拆分為獨立檔案，存放於 `scripts/examples/`，使用時請依模式讀取對應檔案作為生成藍本（placeholder 如 `{owner}`、`{author_name}` 等會在生成時被替換）。
+完整的 README 與 doc.md 輸出範例已拆分為獨立檔案，存放於 `references/examples/`，使用時請依模式讀取對應檔案作為生成藍本（placeholder 如 `{owner}`、`{author_name}` 等會在生成時被替換）。
 
 | 檔案 | 用途 |
 |------|------|
-| [`scripts/examples/readme-public.md`](./scripts/examples/readme-public.md) | 公開模式 README.zh.md 完整範例（Go 專案為例，含徽章、完整作者區） |
-| [`scripts/examples/readme-private.md`](./scripts/examples/readme-private.md) | 私有模式 README.zh.md 完整範例（跳過封面、標語、徽章、授權、Author） |
-| [`scripts/examples/doc-cli.md`](./scripts/examples/doc-cli.md) | doc.zh.md 完整範例（以 CLI 工具為例，含前置需求、安裝、設定、使用、命令列參考） |
+| [`references/examples/readme-public.md`](./references/examples/readme-public.md) | 公開模式 README.zh.md 完整範例（Go 專案為例，含徽章、完整作者區） |
+| [`references/examples/readme-private.md`](./references/examples/readme-private.md) | 私有模式 README.zh.md 完整範例（跳過封面、標語、徽章、授權、Author） |
+| [`references/examples/doc-cli.md`](./references/examples/doc-cli.md) | doc.zh.md 完整範例（以 CLI 工具為例，含前置需求、安裝、設定、使用、命令列參考） |
 
 **使用流程**：
 1. 依 `PRIVATE_MODE` 讀取 `readme-public.md` 或 `readme-private.md` 作為 README 藍本
@@ -1202,9 +1203,9 @@ For licensing inquiries, contact: {author_email}
 
 ## CHANGELOG 維護
 
-修改本 skill 的 `SKILL.md` 或 `scripts/` 時，同一次改動內：
+修改本 skill 的 `SKILL.md`、`scripts/` 或 `references/` 時，同一次改動內：
 
 1. 更新 `CHANGELOG.md` 的「最新改動」日期
 2. 本次含移除行為或需既有產物端處理的變更 → 寫進「破壞性變更」（一項一行、新者在上，寫清楚「既有產物中要找什麼 → 改成什麼」）；新增與修正不記錄。CHANGELOG 不寫版號
 
-**為何：** 讀完整規範（本檔＋`scripts/`）即得最新規範；CHANGELOG 只負責快速定位既有產物與最新規範的差異，命中即直接修改。只記破壞性變更，檔案不隨改動無限增長，落後多次的專案也能一次看完必須處理的項目；新增與修正的結果已在現行規範內，重生成即自動取得。
+**為何：** 讀完整規範（本檔＋`scripts/`＋`references/`）即得最新規範；CHANGELOG 只負責快速定位既有產物與最新規範的差異，命中即直接修改。只記破壞性變更，檔案不隨改動無限增長，落後多次的專案也能一次看完必須處理的項目；新增與修正的結果已在現行規範內，重生成即自動取得。

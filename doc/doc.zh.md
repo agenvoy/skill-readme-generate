@@ -1,5 +1,7 @@
 # readme-generate - 技術文件
 
+最後更新：2026-11-30
+
 > 返回 [README](./README.zh.md)
 
 ## 前置需求
@@ -7,6 +9,7 @@
 - Python 3.10 或更高版本（腳本使用 `dict | None` 聯集型別語法）
 - 可載入 `SKILL.md` skill 並執行 shell 指令的 agent harness
 - Git（用於讀取 `git remote`、首次提交年份等資訊）
+- （選用）`gh` CLI 已登入：Step 12 `/seo-optimize` 比對 GitHub repo description／topics 時使用
 
 ## 安裝
 
@@ -26,10 +29,12 @@ git clone https://github.com/agenvoy/skill-readme-generate.git \
 ```
 readme-generate/
 ├── SKILL.md                  # Skill 定義與流程協議
+├── CHANGELOG.md              # 破壞性變更清單（既有產物遷移用）
 ├── LICENSE
-└── scripts/
-    ├── analyze_project.py    # 原始碼分析腳本
-    ├── setup_config.py       # 作者設定腳本
+├── scripts/
+│   ├── analyze_project.py    # 原始碼分析腳本
+│   └── setup_config.py       # 作者設定腳本
+└── references/
     ├── examples/             # README / doc 生成藍本
     └── licenses/             # 開源授權範本
 ```
@@ -96,8 +101,11 @@ python3 <skills-dir>/readme-generate/scripts/setup_config.py write \
 
 1. 載入或建立作者設定
 2. 執行 `analyze_project.py` 分析專案
-3. 提煉 3–5 個特色，生成六個雙語文件
-4. 若無 LICENSE 則預設產生 MIT
+3. 讀取 `CHANGELOG.md`「破壞性變更」逐項比對既有產物，命中即直接修改
+4. 提煉 3–5 個特色，生成六個雙語文件（開頭標示最後更新日期，內容未變則沿用原日期）
+5. 若無 LICENSE 則預設產生 MIT
+6. 專案根 `.gitattributes` 缺 `doc/** linguist-documentation` 時追加
+7. 執行 `/seo-optimize`，比對 README 簡短描述與 GitHub repo description／topics／homepage
 
 ### 指定授權類型
 
@@ -170,6 +178,7 @@ python3 <skills-dir>/readme-generate/scripts/analyze_project.py /path/to/project
 | `doc/architecture.md` | 英文詳細架構圖 |
 | `doc/architecture.zh.md` | 繁體中文詳細架構圖 |
 | `LICENSE` | 依指定類型生成；未指定且不存在時預設 MIT |
+| `.gitattributes` | 缺 `doc/** linguist-documentation` 時追加，避免 doc/ 計入 GitHub 語言統計 |
 
 ### setup_config.py 子指令
 
@@ -195,3 +204,16 @@ python3 <skills-dir>/readme-generate/scripts/analyze_project.py /path/to/project
 2. `~/.skill-readme-generate.json` 的 `github_owner`
 3. 本地 `git remote get-url origin`
 4. 當前資料夾名稱（最低優先）
+
+### 簡短描述來源
+
+| 狀態 | 來源 |
+|------|------|
+| `~/.claude/skills/seo-optimize/.doc/{網域}/config.json` 有 `one_liner` | 逐字使用 `one_liner.en`／`one_liner.zh` |
+| 無 `one_liner` | 依固定格式 `A [tech] [what it is] with [feature 1], [feature 2], and [feature 3]` 生成，由 Step 12 `/seo-optimize` 設計後替換 |
+
+`/seo-optimize` 不存在於 `<skills-dir>/seo-optimize/` 時自動 `git clone --depth 1 https://github.com/agenvoy/skill-seo-optimize`；clone 失敗則略過 repo description／topics 檢查。
+
+### CHANGELOG.md
+
+只記錄「破壞性變更」（一項一行、新者在上，寫明「既有產物中要找什麼 → 改成什麼」），不寫版號；新增與修正不記錄，重生成即自動套用。修改 `SKILL.md` 或 `scripts/` 時同步更新「最新改動」日期。

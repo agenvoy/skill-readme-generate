@@ -1,5 +1,7 @@
 # readme-generate - 架構
 
+最後更新：2026-11-30
+
 > 返回 [README](./README.zh.md)
 
 ## 概覽
@@ -12,11 +14,13 @@ graph TB
     SKILL --> Analyze[analyze_project.py<br/>原始碼分析]
     Config --> JSON[~/.skill-readme-generate.json]
     Analyze --> Data[語言 / 型別 / 函式<br/>相依 / 檔案清單]
-    Examples[scripts/examples<br/>生成藍本] --> Generator
-    Licenses[scripts/licenses<br/>授權範本] --> Generator
+    Examples[references/examples<br/>生成藍本] --> Generator
+    Licenses[references/licenses<br/>授權範本] --> Generator
     Parser --> Generator[生成器<br/>中文先行 → 英文翻譯]
     Data --> Generator
     JSON --> Generator
+    Changelog[CHANGELOG.md<br/>破壞性變更] --> Generator
+    Generator --> SEO["/seo-optimize<br/>repo description / topics"]
     Generator --> Output[README.md / doc/README.zh.md<br/>doc/doc.md / doc.zh.md<br/>doc/architecture.md / architecture.zh.md<br/>LICENSE]
 ```
 
@@ -30,17 +34,19 @@ graph TB
         Step0[0 作者設定] --> Step1[1 解析參數]
         Step1 --> Step2[2 分析專案]
         Step2 --> Step3[3 提取參數<br/>owner / repo / year]
-        Step3 --> Step4[4 檢視既有文件]
+        Step3 --> Step4[4 檢視既有文件<br/>+ CHANGELOG 比對]
         Step4 --> Step5[5 提煉 3–5 特色]
         Step5 --> Step6[6 生成 readme]
         Step6 --> Step7[7 生成 doc]
         Step7 --> Step8[8 生成 architecture]
         Step8 --> Step9[9 LICENSE]
         Step9 --> Step10[10 驗證清單]
-        Step10 --> Step11[11 儲存]
+        Step10 --> Step11[11 儲存<br/>+ .gitattributes] --> Step12[12 /seo-optimize]
     end
     SlashCmd[/readme-generate/] --> SKILL
     SKILL --> Files[六檔輸出 + LICENSE]
+    Changelog["CHANGELOG.md"] --> Step4
+    Step12 --> GH["GitHub repo<br/>description / topics"]
 ```
 
 ## Module: setup_config.py（作者設定）
@@ -162,12 +168,15 @@ sequenceDiagram
     Skill->>Analyze: analyze_project.py <path>
     Analyze->>FS: 遞迴掃描原始檔
     Analyze-->>Skill: ProjectAnalysis JSON
+    Skill->>FS: 讀取 CHANGELOG.md，比對並修正既有產物
     Skill->>FS: 寫入 doc/README.zh.md → README.md
     Skill->>FS: 寫入 doc/doc.zh.md → doc/doc.md
     Skill->>FS: 寫入 doc/architecture.zh.md → doc/architecture.md
     opt 指定 LICENSE_TYPE 或無 LICENSE
         Skill->>FS: 寫入 LICENSE
     end
+    Skill->>FS: 缺行時追加 .gitattributes
+    Skill->>Skill: /seo-optimize 比對 repo description／topics
     Skill-->>User: 完成通知
 ```
 

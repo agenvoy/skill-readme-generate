@@ -1,5 +1,7 @@
 # readme-generate - Architecture
 
+Last updated: 2026-11-30
+
 > Back to [README](../README.md)
 
 ## Overview
@@ -12,11 +14,13 @@ graph TB
     SKILL --> Analyze[analyze_project.py<br/>Source Analysis]
     Config --> JSON[~/.skill-readme-generate.json]
     Analyze --> Data[Language / Types / Functions<br/>Dependencies / Files]
-    Examples[scripts/examples<br/>Blueprints] --> Generator
-    Licenses[scripts/licenses<br/>License Templates] --> Generator
+    Examples[references/examples<br/>Blueprints] --> Generator
+    Licenses[references/licenses<br/>License Templates] --> Generator
     Parser --> Generator[Generator<br/>Chinese First → English]
     Data --> Generator
     JSON --> Generator
+    Changelog[CHANGELOG.md<br/>Breaking Changes] --> Generator
+    Generator --> SEO["/seo-optimize<br/>repo description / topics"]
     Generator --> Output[README.md / doc/README.zh.md<br/>doc/doc.md / doc.zh.md<br/>doc/architecture.md / architecture.zh.md<br/>LICENSE]
 ```
 
@@ -30,17 +34,19 @@ graph TB
         Step0[0 Author Config] --> Step1[1 Parse Arguments]
         Step1 --> Step2[2 Analyze Project]
         Step2 --> Step3[3 Extract Params<br/>owner / repo / year]
-        Step3 --> Step4[4 Review Existing Docs]
+        Step3 --> Step4[4 Review Existing Docs<br/>+ CHANGELOG Check]
         Step4 --> Step5[5 Extract 3–5 Features]
         Step5 --> Step6[6 Generate readme]
         Step6 --> Step7[7 Generate doc]
         Step7 --> Step8[8 Generate architecture]
         Step8 --> Step9[9 LICENSE]
         Step9 --> Step10[10 Validation Checklist]
-        Step10 --> Step11[11 Save]
+        Step10 --> Step11[11 Save<br/>+ .gitattributes] --> Step12[12 /seo-optimize]
     end
     SlashCmd[/readme-generate/] --> SKILL
     SKILL --> Files[Six Output Files + LICENSE]
+    Changelog["CHANGELOG.md"] --> Step4
+    Step12 --> GH["GitHub repo<br/>description / topics"]
 ```
 
 ## Module: setup_config.py (Author Config)
@@ -162,12 +168,15 @@ sequenceDiagram
     Skill->>Analyze: analyze_project.py <path>
     Analyze->>FS: Recursively scan sources
     Analyze-->>Skill: ProjectAnalysis JSON
+    Skill->>FS: Read CHANGELOG.md, patch existing artifacts
     Skill->>FS: Write doc/README.zh.md → README.md
     Skill->>FS: Write doc/doc.zh.md → doc/doc.md
     Skill->>FS: Write doc/architecture.zh.md → doc/architecture.md
     opt LICENSE_TYPE given or no LICENSE
         Skill->>FS: Write LICENSE
     end
+    Skill->>FS: Append .gitattributes line if missing
+    Skill->>Skill: /seo-optimize checks repo description / topics
     Skill-->>User: Completion notice
 ```
 
