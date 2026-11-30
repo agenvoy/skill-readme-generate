@@ -1179,7 +1179,7 @@ For licensing inquiries, contact: {author_email}
 - [ ] LICENSE 檔案存在且內容正確
 - [ ] 專案根 `.gitattributes` 含 `doc/** linguist-documentation`
 - [ ] [如果指定 REPO_PATH] 所有 URL 使用覆蓋的 owner/repo
-- [ ] 既有產物已依 `CHANGELOG.md`「破壞性變更」逐項比對，命中項已修改並列於回應
+- [ ] 既有產物已依 `CHANGELOG.md`「破壞性變更」逐項比對，命中項已修改並列於回應；本次改了 `SKILL.md`／`scripts/`／`references/` 者已更新 CHANGELOG
 
 ---
 
