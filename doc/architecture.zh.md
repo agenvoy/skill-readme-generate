@@ -1,6 +1,6 @@
 # readme-generate - 架構
 
-最後更新：2026-11-30
+最後更新：2026-12-07
 
 > 返回 [README](./README.zh.md)
 
@@ -16,12 +16,12 @@ graph TB
     Analyze --> Data[語言 / 型別 / 函式<br/>相依 / 檔案清單]
     Examples[references/examples<br/>生成藍本] --> Generator
     Licenses[references/licenses<br/>授權範本] --> Generator
-    Parser --> Generator[生成器<br/>中文先行 → 英文翻譯]
+    Parser --> Generator[生成器<br/>中文 → 英文 → 日文／韓文]
     Data --> Generator
     JSON --> Generator
     Changelog[CHANGELOG.md<br/>破壞性變更] --> Generator
     Generator --> SEO["/seo-optimize<br/>repo description / topics"]
-    Generator --> Output[README.md / doc/README.zh.md<br/>doc/doc.md / doc.zh.md<br/>doc/architecture.md / architecture.zh.md<br/>LICENSE]
+    Generator --> Output[README.md / doc/README.*.md<br/>doc/doc.*.md / doc/architecture.*.md<br/>LICENSE]
 ```
 
 ## Module: SKILL.md（流程協調）
@@ -36,15 +36,15 @@ graph TB
         Step2 --> Step3[3 提取參數<br/>owner / repo / year]
         Step3 --> Step4[4 檢視既有文件<br/>+ CHANGELOG 比對]
         Step4 --> Step5[5 提煉 3–5 特色]
-        Step5 --> Step6[6 生成 readme]
-        Step6 --> Step7[7 生成 doc]
-        Step7 --> Step8[8 生成 architecture]
+        Step5 --> Step6[6 生成四語 readme]
+        Step6 --> Step7[7 生成四語 doc]
+        Step7 --> Step8[8 生成四語 architecture]
         Step8 --> Step9[9 LICENSE]
         Step9 --> Step10[10 驗證清單]
         Step10 --> Step11[11 儲存<br/>+ .gitattributes] --> Step12[12 /seo-optimize]
     end
     SlashCmd[/readme-generate/] --> SKILL
-    SKILL --> Files[六檔輸出 + LICENSE]
+    SKILL --> Files[十二檔輸出 + LICENSE]
     Changelog["CHANGELOG.md"] --> Step4
     Step12 --> GH["GitHub repo<br/>description / topics"]
 ```
@@ -169,9 +169,9 @@ sequenceDiagram
     Analyze->>FS: 遞迴掃描原始檔
     Analyze-->>Skill: ProjectAnalysis JSON
     Skill->>FS: 讀取 CHANGELOG.md，比對並修正既有產物
-    Skill->>FS: 寫入 doc/README.zh.md → README.md
-    Skill->>FS: 寫入 doc/doc.zh.md → doc/doc.md
-    Skill->>FS: 寫入 doc/architecture.zh.md → doc/architecture.md
+    Skill->>FS: 寫入 doc/README.zh.md → README.md → ja / ko
+    Skill->>FS: 寫入 doc/doc.zh.md → doc/doc.md → ja / ko
+    Skill->>FS: 寫入 doc/architecture.zh.md → doc/architecture.md → ja / ko
     opt 指定 LICENSE_TYPE 或無 LICENSE
         Skill->>FS: 寫入 LICENSE
     end
@@ -201,3 +201,7 @@ stateDiagram-v2
     Ignore --> Token
     Finalize --> [*]: proprietary 隱含 private
 ```
+
+***
+
+©️ 2026 [Pardn Chiu (邱敬幃)](https://www.linkedin.com/in/pardnchiu)

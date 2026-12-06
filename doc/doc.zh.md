@@ -1,6 +1,6 @@
 # readme-generate - 技術文件
 
-最後更新：2026-11-30
+最後更新：2026-12-07
 
 > 返回 [README](./README.zh.md)
 
@@ -9,7 +9,7 @@
 - Python 3.10 或更高版本（腳本使用 `dict | None` 聯集型別語法）
 - 可載入 `SKILL.md` skill 並執行 shell 指令的 agent harness
 - Git（用於讀取 `git remote`、首次提交年份等資訊）
-- （選用）`gh` CLI 已登入：Step 12 `/seo-optimize` 比對 GitHub repo description／topics 時使用
+- （選用）`gh` CLI 已登入：Step 12 `/seo-optimize` 比對 GitHub repo description／topics／homepage 時使用
 
 ## 安裝
 
@@ -102,7 +102,7 @@ python3 <skills-dir>/readme-generate/scripts/setup_config.py write \
 1. 載入或建立作者設定
 2. 執行 `analyze_project.py` 分析專案
 3. 讀取 `CHANGELOG.md`「破壞性變更」逐項比對既有產物，命中即直接修改
-4. 提煉 3–5 個特色，生成六個雙語文件（開頭標示最後更新日期，內容未變則沿用原日期）
+4. 提煉 3–5 個特色，生成十二個四語文件（開頭標示最後更新日期，內容未變則沿用原日期；JA／KO 由 EN 翻譯）
 5. 若無 LICENSE 則預設產生 MIT
 6. 專案根 `.gitattributes` 缺 `doc/** linguist-documentation` 時追加
 7. 執行 `/seo-optimize`，比對 README 簡短描述與 GitHub repo description／topics／homepage
@@ -119,7 +119,7 @@ python3 <skills-dir>/readme-generate/scripts/setup_config.py write \
 /readme-generate private
 ```
 
-README 跳過封面、標語、徽章、授權與作者區段，版權頁尾僅保留 `©️ {year}`。
+README 跳過封面、標語、徽章、授權與作者區段，順序 2 只保留置中語言列，版權頁尾僅保留 `©️ {year}`。
 
 ### 覆蓋儲存庫路徑
 
@@ -172,11 +172,11 @@ python3 <skills-dir>/readme-generate/scripts/analyze_project.py /path/to/project
 | 檔案 | 說明 |
 |------|------|
 | `README.md` | 英文主要文件，置於專案根目錄 |
-| `doc/README.zh.md` | 繁體中文版本 |
+| `doc/README.zh.md`／`doc/README.ja.md`／`doc/README.ko.md` | 繁體中文／日文／韓文 README |
 | `doc/doc.md` | 英文詳細技術文件 |
-| `doc/doc.zh.md` | 繁體中文詳細技術文件 |
+| `doc/doc.zh.md`／`doc/doc.ja.md`／`doc/doc.ko.md` | 繁體中文／日文／韓文詳細技術文件 |
 | `doc/architecture.md` | 英文詳細架構圖 |
-| `doc/architecture.zh.md` | 繁體中文詳細架構圖 |
+| `doc/architecture.zh.md`／`doc/architecture.ja.md`／`doc/architecture.ko.md` | 繁體中文／日文／韓文詳細架構圖 |
 | `LICENSE` | 依指定類型生成；未指定且不存在時預設 MIT |
 | `.gitattributes` | 缺 `doc/** linguist-documentation` 時追加，避免 doc/ 計入 GitHub 語言統計 |
 
@@ -209,11 +209,15 @@ python3 <skills-dir>/readme-generate/scripts/analyze_project.py /path/to/project
 
 | 狀態 | 來源 |
 |------|------|
-| `~/.claude/skills/seo-optimize/.doc/{網域}/config.json` 有 `one_liner` | 逐字使用 `one_liner.en`／`one_liner.zh` |
+| `<skills-dir>/seo-optimize/.doc/{網域}/config.json` 有 `one_liner` | 逐字使用 `one_liner.en`／`one_liner.zh`（`ja`／`ko` 無專屬值時譯自 `one_liner.en`） |
 | 無 `one_liner` | 依固定格式 `A [tech] [what it is] with [feature 1], [feature 2], and [feature 3]` 生成，由 Step 12 `/seo-optimize` 設計後替換 |
 
 `/seo-optimize` 不存在於 `<skills-dir>/seo-optimize/` 時自動 `git clone --depth 1 https://github.com/agenvoy/skill-seo-optimize`；clone 失敗則略過 repo description／topics 檢查。
 
 ### CHANGELOG.md
 
-只記錄「破壞性變更」（一項一行、新者在上，寫明「既有產物中要找什麼 → 改成什麼」），不寫版號；新增與修正不記錄，重生成即自動套用。修改 `SKILL.md` 或 `scripts/` 時同步更新「最新改動」日期。
+只記錄「破壞性變更」（一項一行、新者在上，寫明「既有產物中要找什麼 → 改成什麼」），不寫版號；新增與修正不記錄，重生成即自動套用。修改 `SKILL.md`、`scripts/` 或 `references/` 時同步更新「最新改動」日期。
+
+***
+
+©️ 2026 [Pardn Chiu (邱敬幃)](https://www.linkedin.com/in/pardnchiu)

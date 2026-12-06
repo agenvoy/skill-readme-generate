@@ -2,10 +2,12 @@
 
 完整規範以 `SKILL.md`、`scripts/` 與 `references/` 為準（＝最新規範）；本檔只用於快速定位專案既有 `README.md`、`doc/README.zh.md`、`doc/doc*.md`、`doc/architecture*.md` 與最新規範的差異，命中即直接修改專案。
 
-最新改動：2026-11-30
+最新改動：2026-12-06
 
 ## 破壞性變更
 
+- 只有英文、繁中兩語的專案 → 補 `doc/README.ja.md`、`doc/README.ko.md`、`doc/doc.ja.md`、`doc/doc.ko.md`、`doc/architecture.ja.md`、`doc/architecture.ko.md`（由英文版翻譯，格式見「JA／KO 慣例」）；`README.md`、`doc/README.zh.md` 的語言列在繁體中文之後加 `日本語`、`한국어`
+- LLM 生成通知的語言連結移到徽章下方的語言列：`README.md` 通知中的 `, get the ZH version from [here](./doc/README.zh.md)` 與 `doc/README.zh.md` 的 `，英文版請參閱 [這裡](../README.md)` 刪除（句尾保留 `.`／`。`）；徽章 `</p>` 與 `***` 之間加 `<p align="center">` 語言列（現有語言版 README＋文件站，目前語言為 `<strong>`）；私有模式放在通知的 `***` 之後
 - 專案根 `.gitattributes` 缺 `doc/** linguist-documentation` → 追加該行（檔案不存在就建立）
 - Coverage 徽章移除：刪除徽章列中 `alt="Coverage"`（`app.codecov.io`／`img.shields.io/codecov`）那一行
 - 輸出檔開頭新增最後更新日期：`README.md`／`doc/README.zh.md` 第一行加 `Last updated: {updated}`／`最後更新：{updated}`；`doc/doc*.md`、`doc/architecture*.md` 於 `# 標題` 下一行加同格式日期

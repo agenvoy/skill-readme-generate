@@ -1,9 +1,13 @@
 最後更新：{updated}
 
 > [!NOTE]
-> 此 README 由 [SKILL](https://github.com/agenvoy/skill-readme-generate) 生成，英文版請參閱 [這裡](../README.md)。
+> 此 README 由 [SKILL](https://github.com/agenvoy/skill-readme-generate) 生成。
 
 ***
+
+<p align="center">
+<a href="../README.md">English</a> · <strong>繁體中文</strong> · <a href="{homepage}/zh/">文件</a>
+</p>
 
 > 一句話描述核心價值
 

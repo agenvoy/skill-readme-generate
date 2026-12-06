@@ -1,6 +1,6 @@
 # readme-generate - Architecture
 
-Last updated: 2026-11-30
+Last updated: 2026-12-07
 
 > Back to [README](../README.md)
 
@@ -16,12 +16,12 @@ graph TB
     Analyze --> Data[Language / Types / Functions<br/>Dependencies / Files]
     Examples[references/examples<br/>Blueprints] --> Generator
     Licenses[references/licenses<br/>License Templates] --> Generator
-    Parser --> Generator[Generator<br/>Chinese First → English]
+    Parser --> Generator[Generator<br/>ZH → EN → JA / KO]
     Data --> Generator
     JSON --> Generator
     Changelog[CHANGELOG.md<br/>Breaking Changes] --> Generator
     Generator --> SEO["/seo-optimize<br/>repo description / topics"]
-    Generator --> Output[README.md / doc/README.zh.md<br/>doc/doc.md / doc.zh.md<br/>doc/architecture.md / architecture.zh.md<br/>LICENSE]
+    Generator --> Output[README.md / doc/README.*.md<br/>doc/doc.*.md / doc/architecture.*.md<br/>LICENSE]
 ```
 
 ## Module: SKILL.md (Orchestration)
@@ -36,15 +36,15 @@ graph TB
         Step2 --> Step3[3 Extract Params<br/>owner / repo / year]
         Step3 --> Step4[4 Review Existing Docs<br/>+ CHANGELOG Check]
         Step4 --> Step5[5 Extract 3–5 Features]
-        Step5 --> Step6[6 Generate readme]
-        Step6 --> Step7[7 Generate doc]
-        Step7 --> Step8[8 Generate architecture]
+        Step5 --> Step6[6 Generate 4-lang readme]
+        Step6 --> Step7[7 Generate 4-lang doc]
+        Step7 --> Step8[8 Generate 4-lang architecture]
         Step8 --> Step9[9 LICENSE]
         Step9 --> Step10[10 Validation Checklist]
         Step10 --> Step11[11 Save<br/>+ .gitattributes] --> Step12[12 /seo-optimize]
     end
     SlashCmd[/readme-generate/] --> SKILL
-    SKILL --> Files[Six Output Files + LICENSE]
+    SKILL --> Files[Twelve Output Files + LICENSE]
     Changelog["CHANGELOG.md"] --> Step4
     Step12 --> GH["GitHub repo<br/>description / topics"]
 ```
@@ -169,9 +169,9 @@ sequenceDiagram
     Analyze->>FS: Recursively scan sources
     Analyze-->>Skill: ProjectAnalysis JSON
     Skill->>FS: Read CHANGELOG.md, patch existing artifacts
-    Skill->>FS: Write doc/README.zh.md → README.md
-    Skill->>FS: Write doc/doc.zh.md → doc/doc.md
-    Skill->>FS: Write doc/architecture.zh.md → doc/architecture.md
+    Skill->>FS: Write doc/README.zh.md → README.md → ja / ko
+    Skill->>FS: Write doc/doc.zh.md → doc/doc.md → ja / ko
+    Skill->>FS: Write doc/architecture.zh.md → doc/architecture.md → ja / ko
     opt LICENSE_TYPE given or no LICENSE
         Skill->>FS: Write LICENSE
     end
@@ -201,3 +201,7 @@ stateDiagram-v2
     Ignore --> Token
     Finalize --> [*]: proprietary implies private
 ```
+
+***
+
+©️ 2026 [Pardn Chiu (邱敬幃)](https://www.linkedin.com/in/pardnchiu)
