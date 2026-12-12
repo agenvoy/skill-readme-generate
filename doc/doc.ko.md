@@ -217,7 +217,3 @@ python3 <skills-dir>/readme-generate/scripts/analyze_project.py /path/to/project
 ### CHANGELOG.md
 
 호환성 변경 사항만 기록하며("기존 산출물에서 찾을 항목 → 변경할 내용" 형식으로 한 줄씩 최신순 기재, 버전 번호 없음) 추가 및 수정은 재생성 시 자동 반영되므로 기록하지 않습니다. `SKILL.md`, `scripts/`, `references/` 변경 시 최종 변경 날짜를 갱신합니다.
-
-***
-
-©️ 2026 [Pardn Chiu (邱敬幃)](https://www.linkedin.com/in/pardnchiu)

@@ -201,7 +201,3 @@ stateDiagram-v2
     Ignore --> Token
     Finalize --> [*]: proprietary는 private 포함
 ```
-
-***
-
-©️ 2026 [Pardn Chiu (邱敬幃)](https://www.linkedin.com/in/pardnchiu)

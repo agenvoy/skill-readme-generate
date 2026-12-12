@@ -31,6 +31,19 @@ description: 從原始碼分析自動生成四語（英文／繁體中文／日�
 
 **順序獨立**：參數可以任意順序出現。
 
+### Skill 專案：詢問是否包含作者
+
+目標專案根目錄有 `SKILL.md`，或路徑位於 skills 目錄（含 `/skills/`）→ 判定為 skill，動工前以 `AskUserQuestion` 詢問「此 skill 的 README 是否包含作者資訊？」，選項 `不包含（Recommended）`／`包含`；沒有 `AskUserQuestion` 時以一行文字詢問並等回覆。結果記為 `INCLUDE_AUTHOR`；非 skill 專案不詢問，`INCLUDE_AUTHOR=true`。
+
+`INCLUDE_AUTHOR=false` 時：
+
+- 跳過順序 8 作者區段，目錄不列 `Author`
+- README 順序 9、doc 順序 6、architecture 順序 5 的版權頁尾（含其前 `***`）整段省略
+- 既有產物中的 Author 區段、目錄 `Author` 項與版權頁尾一併移除
+- LICENSE 照常生成，`{author_name}` 不受影響
+
+**為何：** skill 是 agent 組態，是否署名由使用者逐案決定；曾有 skill repo 未經確認就產出含作者姓名與 LinkedIn 連結的 Author 區段與頁尾，事後須逐檔清除（2026-12-13）。
+
 ### 支援的 LICENSE 類型
 
 | 類型 | 別名（不區分大小寫） |
@@ -172,7 +185,7 @@ python3 {skill_dir}/scripts/setup_config.py
 
 ```
 0.  作者設定  →  `{skill_dir}/scripts/setup_config.py check` 讀取 ~/.skill-readme-generate.json；缺失則詢問使用者後以 `write` 子指令建立
-1.  解析      →  從指令中提取 PRIVATE_MODE、LICENSE_TYPE、REPO_PATH
+1.  解析      →  從指令中提取 PRIVATE_MODE、LICENSE_TYPE、REPO_PATH；目標為 skill 時詢問 INCLUDE_AUTHOR（見「Skill 專案：詢問是否包含作者」）
 2.  分析      →  在目標專案上執行 analyze_project.py
 3.  提取      →  從專案取得 {repo}、{package}、{year}（或使用 REPO_PATH 覆蓋）
 4.  檢視      →  檢查現有文件、LICENSE、範例；讀 `CHANGELOG.md`，「破壞性變更」全部項目逐項比對既有產物，命中即直接修改；回應中列出命中項與改動
@@ -262,9 +275,9 @@ sed -n 's/^module //p' go.mod
 | 5 | 功能特點（3–5 個精妙特色，list 呈現）| **是** | ✓ | ✓ |
 | 6 | 架構（僅與特色相關）| 否 | ✓ | ✓ |
 | 7 | 授權 | **是**（公開模式） | ✓ | **跳過** |
-| 8 | 作者 | **是**（公開模式） | ✓ | **跳過** |
+| 8 | 作者 | **是**（公開模式；`INCLUDE_AUTHOR=false` 跳過） | ✓ | **跳過** |
 | 9 | 星標歷史 | 否 | ✓ | **跳過** |
-| 10 | 版權頁尾 | 否 | ✓ | ✓ |
+| 10 | 版權頁尾 | 否（`INCLUDE_AUTHOR=false` 跳過） | ✓ | ✓ |
 
 ---
 
@@ -470,6 +483,7 @@ A [tech] [what it is] with [key feature 1], [key feature 2], and [key feature 3]
 | 錨點格式（ZH） | 保留原始中文字元作為錨點 |
 | 跳過區段 | 不要在目錄中包含順序 0（LLM 通知）、順序 1（封面）、順序 9（頁尾） |
 | 私有模式 | 因順序 7（授權）、8（作者）本身跳過，目錄中不會出現 `授權`／`Author` 項目 |
+| `INCLUDE_AUTHOR=false` | 順序 8 跳過，目錄不列 `Author` |
 
 ### 順序 5：功能特點（3–5 個精妙特色 — 核心區段）
 
@@ -1205,6 +1219,7 @@ For licensing inquiries, contact: {author_email}
 - [ ] **順序 5**：安裝指令 + doc 連結以 blockquote 形式嵌入
 - [ ] **順序 7**：授權區段存在（僅公開模式；私有模式跳過）
 - [ ] **順序 8**：作者區段為 open-an-issue 句＋contrib.rocks 貢獻者圖，連結皆指向本專案 `{owner}/{repo}`，`cache_bust` 為當日日期（僅公開模式；私有模式跳過）
+- [ ] skill 專案已詢問 `INCLUDE_AUTHOR`；為 `false` 時十二個輸出檔皆無 Author 區段、目錄 `Author` 項與版權頁尾
 - [ ] **無獨立的 Installation、Usage、API Reference 區段**
 
 ### doc（doc.md + doc.zh.md）

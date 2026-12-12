@@ -2,7 +2,7 @@
 
 完整規範以 `SKILL.md`、`scripts/` 與 `references/` 為準（＝最新規範）；本檔只用於快速定位專案既有 `README.md`、`doc/README.zh.md`、`doc/doc*.md`、`doc/architecture*.md` 與最新規範的差異，命中即直接修改專案。
 
-最新改動：2026-12-06
+最新改動：2026-12-13
 
 ## 破壞性變更
 

@@ -217,7 +217,3 @@ python3 <skills-dir>/readme-generate/scripts/analyze_project.py /path/to/project
 ### CHANGELOG.md
 
 破壊的変更のみを記録し（「既存成果物で何を探すか → 何に変えるか」を 1 行ずつ新しい順に記述、バージョン番号なし）、追加や修正は再生成で自動反映されるため記録しません。`SKILL.md`、`scripts/`、`references/` を変更したら「最終変更」日付を更新します。
-
-***
-
-©️ 2026 [Pardn Chiu (邱敬幃)](https://www.linkedin.com/in/pardnchiu)

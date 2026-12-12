@@ -217,7 +217,3 @@ When `/seo-optimize` is absent from `<skills-dir>/seo-optimize/`, the skill runs
 ### CHANGELOG.md
 
 Records only breaking changes (one per line, newest first, stating "what to find in existing artifacts → what to change it to") with no version numbers; additions and fixes are not recorded because regeneration picks them up automatically. Update the "latest change" date whenever `SKILL.md`, `scripts/`, or `references/` changes.
-
-***
-
-©️ 2026 [Pardn Chiu (邱敬幃)](https://www.linkedin.com/in/pardnchiu)
