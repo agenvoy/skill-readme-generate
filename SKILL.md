@@ -31,6 +31,13 @@ description: 從原始碼分析自動生成四語（英文／繁體中文／日�
 
 **順序獨立**：參數可以任意順序出現。
 
+不符合上表的文字是撰寫文件的指示，不是要執行的任務：要強調的特色、用詞、要補寫或修正的段落。本 skill 只寫十二個輸出檔、LICENSE 與 `.gitattributes`，不因指示改程式碼。為何：`/commit-generate` 的指示「補上 X 的支援」曾被當成實作需求，結果改了程式碼而不是產生 message。
+
+- `/readme-generate MIT 強調 sandbox` → `LICENSE_TYPE=MIT`；功能特點把 sandbox 列為一項
+- `/readme-generate 補 connector 的設定說明` → doc 設定區段補 connector，內容以原始碼為準
+
+指示描述的功能在原始碼中不存在時不寫進文件，並在回應說明。
+
 ### Skill 專案：詢問是否包含作者
 
 目標專案根目錄有 `SKILL.md`，或路徑位於 skills 目錄（含 `/skills/`）→ 判定為 skill，動工前以 `AskUserQuestion` 詢問「此 skill 的 README 是否包含作者資訊？」，選項 `不包含（Recommended）`／`包含`；沒有 `AskUserQuestion` 時以一行文字詢問並等回覆。結果記為 `INCLUDE_AUTHOR`；非 skill 專案不詢問，`INCLUDE_AUTHOR=true`。
